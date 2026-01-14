@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.DS_Store
+*.zip
+*.png
+mobility_analysis.html
+generate_images.py
