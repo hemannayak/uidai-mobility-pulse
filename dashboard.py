@@ -24,9 +24,7 @@ st.markdown("""
     html, body, [class*="css"]  {
         font-family: 'Inter', sans-serif;
     }
-    .stApp {
-        background-color: #f8f9fa;
-    }
+    /* Remove hardcoded .stApp background to allow dark mode */
     
     /* Header Styling */
     .hero-container {
@@ -52,26 +50,26 @@ st.markdown("""
         margin-top: 0.5rem;
     }
 
-    /* Metric Cards */
+    /* Metric Cards - Adaptive */
     div[data-testid="stMetric"] {
-        background-color: #ffffff;
+        background-color: var(--secondary-background-color);
         padding: 20px;
         border-radius: 12px;
         border-top: 5px solid #ff9900; /* Aadhaar Orange */
         box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
     
-    /* Footer */
+    /* Footer - Adaptive */
     .footer {
         position: fixed;
         left: 0;
         bottom: 0;
         width: 100%;
-        background-color: #ffffff;
-        color: #666;
+        background-color: var(--secondary-background-color);
+        color: var(--text-color);
         text-align: center;
         padding: 10px;
-        border-top: 1px solid #eee;
+        border-top: 1px solid rgba(255,255,255,0.1);
         font-size: 0.8rem;
         z-index: 1000;
     }
@@ -131,7 +129,7 @@ def plot_forecast(series, title_suffix):
             fig.update_layout(
                 xaxis_title="Date", 
                 yaxis_title="Daily Transactions", 
-                template="plotly_white",
+                # template="plotly_white",  <-- Removed to support Dark Mode
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
             )
             return fig, True
@@ -216,7 +214,7 @@ def main():
                 title=dict(text=f"Update Volume Timeline: {sel_dist}"),
                 xaxis_title="Timeline",
                 yaxis_title="Updates",
-                template="plotly_white",
+                # template="plotly_white", <-- Removed
                 plot_bgcolor="rgba(0,0,0,0)",
                 hovermode="x unified",
                 autosize=True,
@@ -304,7 +302,9 @@ def main():
             })
             fig_bar = px.bar(df_bar, x='Region', y='Total Volume', color='Region', 
                              color_discrete_sequence=['#1a237e', '#ff9900'], text='Total Volume')
-            fig_bar.update_layout(template="plotly_white", bargap=0.5)
+            fig_bar = px.bar(df_bar, x='Region', y='Total Volume', color='Region', 
+                             color_discrete_sequence=['#1a237e', '#ff9900'], text='Total Volume')
+            fig_bar.update_layout(bargap=0.5) # Removed template="plotly_white"
             st.plotly_chart(fig_bar, use_container_width=True, key="bar_comp")
 
             # 3. Timeline Comparison
@@ -323,7 +323,7 @@ def main():
                 fig_line.update_layout(
                     xaxis_title="Date", 
                     yaxis_title="Daily Transactions", 
-                    template="plotly_white",
+                    # template="plotly_white", <-- Removed
                     hovermode="x unified"
                 )
                 st.plotly_chart(fig_line, use_container_width=True, key="line_comp")
